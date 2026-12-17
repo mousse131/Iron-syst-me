@@ -115,7 +115,7 @@ function PhaseA({ w }: { w: Workout }) {
             <li key={it.itemId} className={cx('panel overflow-hidden transition', checked && 'border-volt/40 opacity-80')} data-testid="exercise-card">
               <div className="flex gap-3 p-3.5">
                 <button className="relative shrink-0" onClick={() => setSheet(it)} aria-label={`Fiche ${it.exerciseName}`}>
-                  <ExerciseThumb image={ex?.image} primary={ex?.primary ?? []} secondary={ex?.secondary} className="h-16 w-16 rounded-xl border border-line" />
+                  <ExerciseThumb id={it.exerciseId} image={ex?.image} primary={ex?.primary ?? []} secondary={ex?.secondary} className="h-20 w-20 rounded-xl border border-line" />
                   <span className="absolute -left-1.5 -top-1.5 grid h-6 w-6 place-items-center rounded-full border border-line bg-panel font-mono text-[11px] text-mute">{idx + 1}</span>
                 </button>
                 <div className="min-w-0 flex-1">

@@ -148,7 +148,7 @@ export function DayEditor({ programId, dayId }: { programId: string; dayId: stri
         return (
           <div key={it.id} className="panel p-3.5" data-testid="day-item">
             <div className="flex items-center gap-3">
-              <ExerciseThumb image={ex?.image} primary={ex?.primary ?? []} secondary={ex?.secondary} className="h-11 w-11 shrink-0 rounded-lg border border-line" />
+              <ExerciseThumb id={it.exerciseId} image={ex?.image} primary={ex?.primary ?? []} secondary={ex?.secondary} className="h-11 w-11 shrink-0 rounded-lg border border-line" />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-semibold">{idx + 1}. {ex?.name ?? 'Exercice inconnu'}</div>
                 <div className="text-xs text-mute">{ex?.group}</div>

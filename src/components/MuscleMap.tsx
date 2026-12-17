@@ -1,4 +1,5 @@
 import type { MuscleId } from '../types';
+import { ExerciseAnimation, hasAnimation } from './ExerciseAnimation';
 
 /**
  * Schéma anatomique local (SVG) : face et dos, muscles ciblés surlignés.
@@ -53,9 +54,10 @@ export function MuscleMap({ primary, secondary = [], className, compact }: { pri
   );
 }
 
-/** Vignette d'exercice : photo/illustration locale si fournie, sinon schéma musculaire. */
-export function ExerciseThumb({ image, primary, secondary, className }: { image?: string; primary: MuscleId[]; secondary?: MuscleId[]; className?: string }) {
+/** Vignette d'exercice : photo de l'utilisateur, sinon illustration du mouvement, sinon schéma musculaire. */
+export function ExerciseThumb({ id, image, primary, secondary, className }: { id?: string; image?: string; primary: MuscleId[]; secondary?: MuscleId[]; className?: string }) {
   if (image) return <img src={image} alt="" className={`${className} object-cover`} />;
+  if (id && hasAnimation(id)) return <div className={`${className} grid place-items-center overflow-hidden bg-base`}><ExerciseAnimation id={id} className="h-full w-full scale-[1.35]" /></div>;
   return (
     <div className={`${className} grid place-items-center bg-base`}>
       <MuscleMap primary={primary} secondary={secondary} compact className="h-full w-full p-1" />

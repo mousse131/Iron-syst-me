@@ -56,7 +56,7 @@ export function LibraryScreen(_: { pick?: string | null }) {
         {items.map((e) => (
           <Card key={e.id} onClick={() => go(`/exercise/${e.id}`)} className="p-3">
             <div className="flex items-center gap-3">
-              <ExerciseThumb image={e.image} primary={e.primary} secondary={e.secondary} className="h-12 w-12 shrink-0 rounded-lg border border-line" />
+              <ExerciseThumb id={e.id} image={e.image} primary={e.primary} secondary={e.secondary} className="h-12 w-12 shrink-0 rounded-lg border border-line" />
               <div className="min-w-0 flex-1">
                 <div className={cx('truncate font-semibold', e.archived && 'text-dim line-through')}>{e.name}</div>
                 <div className="truncate text-xs text-mute">{e.group} · {e.equipment}{e.custom ? ' · personnalisé' : ''}</div>
@@ -82,7 +82,7 @@ export function ExercisePicker({ open, onClose, onPick, title }: { open: boolean
       <div className="mt-3 space-y-1.5">
         {items.map((e) => (
           <button key={e.id} className="flex w-full items-center gap-3 rounded-xl border border-line bg-base p-2.5 text-left active:border-volt/50" onClick={() => onPick(e)}>
-            <ExerciseThumb image={e.image} primary={e.primary} secondary={e.secondary} className="h-10 w-10 shrink-0 rounded-lg" />
+            <ExerciseThumb id={e.id} image={e.image} primary={e.primary} secondary={e.secondary} className="h-10 w-10 shrink-0 rounded-lg" />
             <div className="min-w-0 flex-1"><div className="truncate font-medium">{e.name}</div><div className="text-xs text-mute">{e.group} · {e.equipment}</div></div>
           </button>
         ))}

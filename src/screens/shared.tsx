@@ -1,6 +1,7 @@
 import type { Exercise, Program, ProgramDay, SetResult, Workout } from '../types';
 import { MUSCLE_LABELS } from '../data/exercises';
 import { MuscleMap } from '../components/MuscleMap';
+import { ExerciseAnimation, hasAnimation } from '../components/ExerciseAnimation';
 import { Sheet } from '../components/ui';
 import { isoWeekday } from '../domain/dates';
 import { fmtNum, toUnit, type Unit } from '../domain/units';
@@ -31,6 +32,12 @@ export function ExerciseSheet({ exercise, open, onClose, notes }: { exercise: Ex
   return (
     <Sheet open={open} onClose={onClose} title={exercise.name}>
       <div className="space-y-4">
+        {hasAnimation(exercise.id) && (
+          <div className="overflow-hidden rounded-xl border border-volt/25 bg-base" data-testid="exercise-animation">
+            <ExerciseAnimation id={exercise.id} animate className="h-56 w-full" />
+            <div className="border-t border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-dim">Démonstration · muscle travaillé en bleu</div>
+          </div>
+        )}
         {exercise.image && <img src={exercise.image} alt={exercise.name} className="max-h-64 w-full rounded-xl object-cover" />}
         <div className="rounded-xl border border-line bg-base p-3">
           <MuscleMap primary={exercise.primary} secondary={exercise.secondary} className="mx-auto h-40 w-full" />

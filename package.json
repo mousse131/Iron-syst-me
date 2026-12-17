@@ -1,6 +1,6 @@
 {
   "name": "iron-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "IRON SYSTEM – application de musculation PWA locale avec progression RPG",
   "scripts": {
     "dev": "vite",
