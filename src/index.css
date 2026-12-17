@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root { min-height: 100%; }
+
+body {
+  @apply bg-void text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, rgba(47, 124, 246, 0.10), transparent 60%),
+    linear-gradient(180deg, #06080c 0%, #080b11 100%);
+  background-attachment: fixed;
+  overscroll-behavior-y: none;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line bg-panel/90 shadow-card;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.025), transparent 40%);
+  }
+  .panel-system {
+    @apply rounded-2xl border bg-panel/95 shadow-card;
+    border-color: rgba(108, 188, 255, 0.22);
+    background-image:
+      linear-gradient(180deg, rgba(47,124,246,0.08), transparent 55%),
+      linear-gradient(90deg, rgba(108,188,255,0.06), transparent 30%);
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-mute;
+  }
+  .sys-title {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-volt-glow;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-base px-3 py-3 text-base text-ink outline-none transition-colors placeholder:text-dim focus:border-volt focus:ring-2 focus:ring-volt/30;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition active:scale-[.98] disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply btn bg-volt text-white shadow-glow hover:bg-[#3d88ff];
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-raised text-ink hover:border-volt/50;
+  }
+  .btn-danger {
+    @apply btn border border-bad/40 bg-bad/10 text-bad;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-raised px-2.5 py-1 text-xs text-mute;
+  }
+}
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-top { padding-top: max(env(safe-area-inset-top), 0px); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.xp-bar {
+  background: linear-gradient(90deg, #1d4fa3, #2f7cf6 55%, #6cbcff);
+  box-shadow: 0 0 12px rgba(47, 124, 246, 0.55);
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
